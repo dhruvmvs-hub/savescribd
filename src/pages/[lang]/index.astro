@@ -11,6 +11,9 @@ export function getStaticPaths() {
 
 const locale = Astro.params.lang as Exclude<Locale, 'en'>;
 const t = copy[locale];
+const faqAnswer = (index: number) => index === 0
+  ? `${t.steps[0]} ${t.steps[1]} ${t.steps[2]}`
+  : index === 1 ? t.benefits[2] : t.benefits[1];
 ---
 
 <Layout locale={locale} languageAlternates={true} title={t.title} description={t.description} keywords={t.keywords}>
@@ -32,8 +35,20 @@ const t = copy[locale];
     </section>
     <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-6">{t.faqTitle}</h2>
-      <div class="space-y-3">{t.faqs.map((question, index) => <details class="rounded-xl border border-[#ebebeb] dark:border-[#262626] p-5"><summary class="font-semibold cursor-pointer">{question}</summary><p class="mt-3 text-sm leading-relaxed opacity-80">{index === 0 ? t.steps[0] + ' ' + t.steps[1] + ' ' + t.steps[2] : index === 1 ? t.benefits[2] : t.benefits[1]}</p></details>)}</div>
+      <div class="space-y-3">{t.faqs.map((question, index) => <details class="rounded-xl border border-[#ebebeb] dark:border-[#262626] p-5"><summary class="font-semibold cursor-pointer">{question}</summary><p class="mt-3 text-sm leading-relaxed opacity-80">{faqAnswer(index)}</p></details>)}</div>
     </section>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": t.faqs.map((question, index) => ({
+        "@type": "Question",
+        "name": question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faqAnswer(index),
+        },
+      })),
+    })} />
   </main>
   <Footer />
 </Layout>
