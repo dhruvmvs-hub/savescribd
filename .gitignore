@@ -22,3 +22,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# temporary and downloaded files
+*.pdf
+downloads/
+scribd_pages/
+__pycache__/
+

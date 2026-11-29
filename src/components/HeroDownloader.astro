@@ -1,14 +1,15 @@
 ---
 import { copy, type Locale } from "../i18n/locales";
-const locale = (Astro.props.locale ?? 'en') as Locale;
-const localized = locale === 'en' ? null : copy[locale];
----
-// HeroDownloader.astro - Spacious, minimal tool layout inspired by fontfinderai.com
+const locale = (Astro.props.locale ?? "en") as Locale;
+const localized = locale === "en" ? null : copy[locale];
 ---
 
 <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden border-b border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#0a0a0a] transition-colors duration-200">
   <!-- Ambient Spotlight Glow (Exact FontFinderAI White Shade Bloom) -->
-  <div class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[480px] overflow-hidden" aria-hidden="true">
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[480px] overflow-hidden"
+    aria-hidden="true"
+  >
     <div
       class="absolute inset-x-0 top-[-220px] h-[580px] opacity-[0.06] dark:opacity-[0.18] blur-[110px] transition-opacity"
       style="background:
@@ -24,38 +25,55 @@ const localized = locale === 'en' ? null : copy[locale];
   </div>
 
   <!-- Subtle Dots Pattern Overlay -->
-  <div class="absolute inset-0 pointer-events-none z-0 dots-pattern-overlay opacity-50 dark:opacity-20" aria-hidden="true"></div>
+  <div
+    class="absolute inset-0 pointer-events-none z-0 dots-pattern-overlay opacity-50 dark:opacity-20"
+    aria-hidden="true"
+  ></div>
 
   <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
     <!-- Live Pill Badge -->
     <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full border border-emerald-200/80 dark:border-emerald-900/50 bg-[#fafafa] dark:bg-[#111111] text-[11px] sm:text-xs font-mono text-[#4d4d4d] dark:text-[#a1a1a1] mb-6 shadow-2xs transition-colors">
       <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-      <span class="font-semibold text-emerald-700 dark:text-emerald-400">Live</span>
+      <span class="font-semibold text-emerald-700 dark:text-emerald-400">
+        Live
+      </span>
       <span class="text-[#ebebeb] dark:text-[#262626]">•</span>
       <span>Direct Scribd Downloader</span>
     </div>
 
     <!-- Bold Display Headline -->
     <h1 class="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] text-[#171717] dark:text-[#ededed] leading-[1.1] mb-4 transition-colors text-balance">
-      {localized?.headline ?? 'Download Scribd Documents as PDF or PPT'}
+      {localized?.headline ?? "Download Scribd Documents as PDF or PPT"}
     </h1>
 
     <!-- Subtitle -->
     <p class="max-w-xl mx-auto text-sm sm:text-base text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed mb-8 transition-colors text-balance">
-      {localized?.subtitle ?? 'Paste any document link and save it immediately — clean vector typography, original slide layouts, and no accounts or paywalls.'}
+      {localized?.subtitle ??
+        "Paste any document link and save it immediately — clean vector typography, original slide layouts, and no accounts or paywalls."}
     </p>
 
     <!-- SPACIOUS PROMINENT LINK INPUT BAR (fontfinder style) -->
     <form id="convert-form" class="w-full max-w-2xl mx-auto mb-3">
-      <div class="relative flex items-center bg-white dark:bg-[#111111] rounded-2xl border border-[#ebebeb] dark:border-[#262626] shadow-sm hover:border-[#a1a1a1] dark:hover:border-[#4d4d4d] p-1.5 sm:p-2 focus-within:border-[#171717] dark:focus-within:border-[#ededed] focus-within:ring-2 focus-within:ring-[#171717]/5 dark:focus-within:ring-white/5 transition-all">
+      <!-- Link Input Container -->
+      <div class="relative flex items-center bg-white dark:bg-[#111111] rounded-2xl border border-[#ebebeb] dark:border-[#262626] shadow-sm hover:border-[#a1a1a1] dark:hover:border-[#4d4d4d] px-3 py-1.5 sm:py-2 focus-within:border-[#171717] dark:focus-within:border-[#ededed] focus-within:ring-2 focus-within:ring-[#171717]/5 dark:focus-within:ring-white/5 transition-all">
         <!-- Chain Link Icon -->
-        <div class="pl-2 sm:pl-3 pr-2 text-[#888888] dark:text-[#757575] shrink-0 pointer-events-none">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+        <div class="pl-1 pr-2 text-[#888888] dark:text-[#757575] shrink-0 pointer-events-none">
+          <svg
+            class="w-4 h-4 sm:w-5 sm:h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+            />
           </svg>
         </div>
 
-        <!-- Clean Text Input -->
+        <!-- Clean Full-Width Text Input -->
         <input
           type="text"
           id="doc-url-input"
@@ -72,34 +90,76 @@ const localized = locale === 'en' ? null : copy[locale];
           class="hidden shrink-0 w-7 h-7 rounded-full text-[#888888] hover:text-[#171717] dark:hover:text-[#ededed] flex items-center justify-center transition-colors cursor-pointer mr-1 select-none"
           title="Clear link"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <svg
+            class="w-3.5 h-3.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
           </svg>
         </button>
 
-        <!-- Paste Button -->
+        <!-- Paste Button inside input bar -->
         <button
           type="button"
           id="paste-btn"
-          class="shrink-0 h-9 px-2.5 sm:px-3 mr-1.5 rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#1a1a1a] hover:bg-[#f5f5f5] dark:hover:bg-[#262626] text-xs font-medium text-[#171717] dark:text-[#ededed] flex items-center gap-1.5 transition-colors cursor-pointer select-none active:scale-[0.97]"
+          class="shrink-0 h-9 px-3 rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#1a1a1a] hover:bg-[#f5f5f5] dark:hover:bg-[#262626] text-xs font-medium text-[#171717] dark:text-[#ededed] flex items-center gap-1.5 transition-colors cursor-pointer select-none active:scale-[0.97]"
           title="Paste from clipboard"
         >
-          <svg class="w-3.5 h-3.5 text-[#888888] dark:text-[#757575]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          <svg
+            class="w-3.5 h-3.5 text-[#888888] dark:text-[#757575]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+            />
           </svg>
-          <span id="paste-btn-text" class="hidden xs:inline">Paste</span>
+          <span id="paste-btn-text">Paste</span>
         </button>
+      </div>
 
+      <!-- Action Buttons Row below the link box (FontFinderAI Style) -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         <!-- Primary Download Button -->
         <button
           type="submit"
           id="submit-convert-btn"
-          class="shrink-0 h-10 sm:h-11 px-4 sm:px-6 rounded-xl bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#0a0a0a] text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs active:scale-[0.98] select-none"
+          class="min-w-[170px] h-11 sm:h-12 px-7 rounded-full bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#0a0a0a] text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-[0.98] select-none"
         >
-          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+            />
           </svg>
-          <span id="submit-btn-label">Download</span>
+          <span id="submit-btn-label">Download Document</span>
+        </button>
+
+        <!-- Secondary Example Button -->
+        <button
+          type="button"
+          id="example-btn"
+          class="h-11 sm:h-12 px-5 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#111111] hover:bg-[#f0f0f0] dark:hover:bg-[#1a1a1a] text-xs sm:text-sm font-medium text-[#4d4d4d] dark:text-[#ededed] flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none active:scale-[0.98]"
+        >
+          <span>Try an example</span>
         </button>
       </div>
     </form>
@@ -112,7 +172,13 @@ const localized = locale === 'en' ? null : copy[locale];
     <!-- Feature Trust Badges / Pills -->
     <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8 sm:mb-10">
       <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#fafafa] dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] text-[#4d4d4d] dark:text-[#a1a1a1] transition-colors">
-        <svg class="w-3.5 h-3.5 shrink-0 text-[#0070f3]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg
+          class="w-3.5 h-3.5 shrink-0 text-[#0070f3]"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
           <circle cx="12" cy="12" r="10" />
           <line x1="2" y1="12" x2="22" y2="12" />
           <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -121,8 +187,18 @@ const localized = locale === 'en' ? null : copy[locale];
       </div>
 
       <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#fafafa] dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] text-[#4d4d4d] dark:text-[#a1a1a1] transition-colors">
-        <svg class="w-3.5 h-3.5 shrink-0 text-[#0070f3]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <svg
+          class="w-3.5 h-3.5 shrink-0 text-[#0070f3]"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+          />
           <circle cx="9" cy="7" r="4" />
           <polyline points="16 11 18 13 22 9" />
         </svg>
@@ -130,7 +206,13 @@ const localized = locale === 'en' ? null : copy[locale];
       </div>
 
       <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#fafafa] dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] text-[#4d4d4d] dark:text-[#a1a1a1] transition-colors">
-        <svg class="w-3.5 h-3.5 shrink-0 text-[#0070f3]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg
+          class="w-3.5 h-3.5 shrink-0 text-[#0070f3]"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
@@ -138,14 +220,30 @@ const localized = locale === 'en' ? null : copy[locale];
       </div>
 
       <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#fafafa] dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] text-[#4d4d4d] dark:text-[#a1a1a1] transition-colors">
-        <svg class="w-3.5 h-3.5 shrink-0 text-[#0070f3]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <svg
+          class="w-3.5 h-3.5 shrink-0 text-[#0070f3]"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+          />
         </svg>
         <span>No Files Stored</span>
       </div>
 
       <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#fafafa] dark:bg-[#111111] border border-[#ebebeb] dark:border-[#262626] text-[#4d4d4d] dark:text-[#a1a1a1] transition-colors">
-        <svg class="w-3.5 h-3.5 shrink-0 text-[#0070f3]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg
+          class="w-3.5 h-3.5 shrink-0 text-[#0070f3]"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
         </svg>
         <span>Fast Direct Links</span>
@@ -156,91 +254,225 @@ const localized = locale === 'en' ? null : copy[locale];
     <div class="w-full max-w-2xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] shadow-2xs grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#ebebeb] dark:divide-[#262626] p-2 sm:p-3 text-center mb-6 transition-colors">
       <div class="p-3">
         <div class="text-[11px] font-mono text-[#888888] dark:text-[#757575] flex items-center justify-center gap-1 mb-1">
-          <svg class="w-3 h-3 text-[#888888] dark:text-[#757575]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          <svg
+            class="w-3 h-3 text-[#888888] dark:text-[#757575]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
           </svg>
           <span>Total Documents</span>
         </div>
-        <div class="text-xl sm:text-2xl font-bold font-mono text-[#171717] dark:text-[#ededed]">1.8M+</div>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-[#171717] dark:text-[#ededed]">
+          1.8M+
+        </div>
       </div>
 
       <div class="p-3">
         <div class="text-[11px] font-mono text-[#888888] dark:text-[#757575] flex items-center justify-center gap-1 mb-1">
-          <svg class="w-3 h-3 text-[#888888] dark:text-[#757575]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg
+            class="w-3 h-3 text-[#888888] dark:text-[#757575]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
           <span>Avg Speed</span>
         </div>
-        <div class="text-xl sm:text-2xl font-bold font-mono text-[#171717] dark:text-[#ededed]">1.8s</div>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-[#171717] dark:text-[#ededed]">
+          1.8s
+        </div>
       </div>
 
       <div class="p-3">
         <div class="text-[11px] font-mono text-[#888888] dark:text-[#757575] flex items-center justify-center gap-1 mb-1">
-          <svg class="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          <svg
+            class="w-3 h-3 text-emerald-500"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13l4 4L19 7"
+            />
           </svg>
           <span>Success Rate</span>
         </div>
-        <div class="text-xl sm:text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">99.9%</div>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
+          99.9%
+        </div>
       </div>
 
       <div class="p-3">
         <div class="text-[11px] font-mono text-[#888888] dark:text-[#757575] flex items-center justify-center gap-1 mb-1">
-          <svg class="w-3 h-3 text-[#0070f3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          <svg
+            class="w-3 h-3 text-[#0070f3]"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 10V3L4 14h7v7l9-11h-7z"
+            />
           </svg>
           <span>Downloaded Today</span>
         </div>
-        <div class="text-xl sm:text-2xl font-bold font-mono text-[#171717] dark:text-[#ededed]">8,420</div>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-[#171717] dark:text-[#ededed]">
+          8,420
+        </div>
       </div>
     </div>
 
     <!-- PROCESSING PIPELINE (Revealed on submit) -->
-    <div id="processing-state" class="hidden mt-6 max-w-2xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] p-5 space-y-3 text-left shadow-sm">
+    <div
+      id="processing-state"
+      class="hidden mt-6 max-w-2xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] p-5 space-y-3 text-left shadow-sm"
+    >
       <div class="flex items-center justify-between text-xs font-mono">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-[#0070f3] animate-ping"></span>
-          <span id="pipeline-status-text" class="text-[#171717] dark:text-[#ededed] font-medium">Resolving document stream...</span>
+          <span
+            id="pipeline-status-text"
+            class="text-[#171717] dark:text-[#ededed] font-medium"
+          >
+            Resolving document stream...
+          </span>
         </div>
-        <span id="pipeline-progress-pct" class="text-[#0070f3] font-semibold">25%</span>
+        <span id="pipeline-progress-pct" class="text-[#0070f3] font-semibold">
+          25%
+        </span>
       </div>
 
       <div class="w-full h-2 rounded-full bg-[#fafafa] dark:bg-[#1a1a1a] overflow-hidden">
-        <div id="pipeline-bar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300 w-1/4"></div>
+        <div
+          id="pipeline-bar"
+          class="h-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300 w-1/4"
+        ></div>
       </div>
     </div>
 
-    <!-- RESULT DOWNLOAD CARD (Revealed when ready) -->
-    <div id="download-result-card" class="hidden mt-6 max-w-2xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] p-6 text-left shadow-md">
+    <!-- RESULT DOWNLOAD & UNLOCKED VIEWER CARD (Revealed when ready) -->
+    <div
+      id="download-result-card"
+      class="hidden mt-6 max-w-3xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] p-5 sm:p-7 text-left shadow-md transition-all"
+    >
       <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#262626] pb-3 mb-4">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span class="text-xs font-mono font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">Document Converted & Ready</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-mono font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+            Document Unlocked & Ready
+          </span>
         </div>
-        <span class="text-xs font-mono text-[#888888] dark:text-[#757575]">Job: <span id="res-job-id">sv-9281a</span></span>
+        <span class="text-xs font-mono text-[#888888] dark:text-[#757575]">
+          Doc ID: <span id="res-job-id" class="text-[#171717] dark:text-[#ededed]">984202350</span>
+        </span>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-        <div class="space-y-1">
-          <h3 id="res-doc-title" class="text-sm sm:text-base font-semibold text-[#171717] dark:text-[#ededed]">
-            Converted Scribd Document
+      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between mb-5">
+        <div class="space-y-1.5 min-w-0">
+          <h3
+            id="res-doc-title"
+            class="text-base sm:text-lg font-semibold text-[#171717] dark:text-[#ededed] capitalize truncate"
+          >
+            ANSWER ENGINE OPTIMIZATION
           </h3>
           <p class="text-xs font-mono text-[#888888] dark:text-[#757575]">
-            Pages: <span id="res-page-badge" class="font-semibold text-[#171717] dark:text-[#ededed]">--</span> • Size: <span id="res-file-size">--</span> • Format: <span id="res-format-badge" class="font-semibold text-[#171717] dark:text-[#ededed]">Vector PDF</span>
+            Format: <span id="res-format-badge" class="font-semibold text-emerald-600 dark:text-emerald-400">Original Vector PDF</span> • Status: <span class="font-semibold text-[#171717] dark:text-[#ededed]">Full Document Unlocked</span>
           </p>
         </div>
 
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
+          <!-- Primary Direct Download PDF Button (No Redirection to other sites) -->
+          <button
+            type="button"
+            id="direct-download-anchor"
+            class="w-full sm:w-auto px-6 h-11 rounded-xl bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#0a0a0a] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-[0.98] select-none"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span id="direct-download-label">Download PDF Now</span>
+          </button>
+
+          <!-- Scroll to In-Page Reader Button -->
+          <button
+            type="button"
+            id="scroll-to-reader-btn"
+            class="w-full sm:w-auto px-4 h-11 rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#1a1a1a] hover:bg-[#f0f0f0] dark:hover:bg-[#262626] text-xs font-medium text-[#171717] dark:text-[#ededed] flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none active:scale-[0.98]"
+          >
+            <svg class="w-3.5 h-3.5 text-[#888888] dark:text-[#757575]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+            <span>Read Online Below</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Direct Download Status Pill -->
+      <div class="rounded-xl border border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 p-3.5 flex items-start gap-3 text-xs text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div>
+          <strong class="text-[#171717] dark:text-[#ededed]">Direct Download Ready:</strong>
+          Click <strong class="text-[#171717] dark:text-[#ededed]">"Download PDF Now"</strong> to save the complete identical multi-page document directly onto your device without leaving the site. You can also preview all pages in the live reader below.
+        </div>
+      </div>
+    </div>
+
+    <!-- IN-PAGE INTERACTIVE LIVE UNLOCKED READER (Revealed on submit) -->
+    <div
+      id="inpage-reader-container"
+      class="hidden mt-8 max-w-4xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] overflow-hidden shadow-lg transition-all text-left"
+    >
+      <div class="px-4 py-3 bg-[#fafafa] dark:bg-[#1a1a1a] border-b border-[#ebebeb] dark:border-[#262626] flex items-center justify-between text-xs font-mono">
+        <div class="flex items-center gap-2 truncate pr-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+          <span class="text-[#888888] dark:text-[#757575] shrink-0">Live Unlocked Reader:</span>
+          <span id="reader-title-badge" class="font-semibold text-[#171717] dark:text-[#ededed] truncate">
+            ANSWER ENGINE OPTIMIZATION
+          </span>
+        </div>
         <a
-          id="direct-download-anchor"
-          href="#download"
-          download="Document.pdf"
-          class="w-full sm:w-auto shrink-0 h-10 px-6 rounded-xl bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#0a0a0a] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-[0.98]"
+          id="reader-external-link"
+          href="https://www.scribd.com/embeds/984202350/content?start_page=1&view_mode=scroll"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 text-[#0070f3] hover:underline flex items-center gap-1 font-sans text-xs font-medium"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          <span>Open Full Screen</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
           </svg>
-          <span id="direct-download-label">Download PDF Now</span>
         </a>
+      </div>
+
+      <div class="relative w-full bg-[#f5f5f5] dark:bg-[#0a0a0a] min-h-[580px] sm:min-h-[720px]">
+        <iframe
+          id="scribd-live-frame"
+          src=""
+          class="w-full h-[580px] sm:h-[720px] border-0"
+          title="Scribd Unlocked Document Viewer"
+          allowfullscreen="true"
+        ></iframe>
       </div>
     </div>
   </div>
@@ -252,21 +484,95 @@ const localized = locale === 'en' ? null : copy[locale];
     let currentFormat = "pdf";
     const pasteBtn = document.getElementById("paste-btn");
     const pasteBtnText = document.getElementById("paste-btn-text");
-    const urlInput = document.getElementById("doc-url-input") as HTMLInputElement;
+    const exampleBtn = document.getElementById("example-btn");
+    const urlInput = document.getElementById(
+      "doc-url-input",
+    ) as HTMLInputElement;
     const clearBtn = document.getElementById("clear-input-btn");
     const convertForm = document.getElementById("convert-form");
     const processingState = document.getElementById("processing-state");
     const downloadResultCard = document.getElementById("download-result-card");
+    const inpageReaderContainer = document.getElementById("inpage-reader-container");
+    const scribdLiveFrame = document.getElementById("scribd-live-frame") as HTMLIFrameElement;
+    const readerTitleBadge = document.getElementById("reader-title-badge");
+    const readerExternalLink = document.getElementById("reader-external-link") as HTMLAnchorElement;
+    const scrollToReaderBtn = document.getElementById("scroll-to-reader-btn");
     const pipelineBar = document.getElementById("pipeline-bar");
     const pipelineStatusText = document.getElementById("pipeline-status-text");
-    const pipelineProgressPct = document.getElementById("pipeline-progress-pct");
-    const directDownloadAnchor = document.getElementById("direct-download-anchor") as HTMLAnchorElement;
-    const directDownloadLabel = document.getElementById("direct-download-label");
+    const pipelineProgressPct = document.getElementById(
+      "pipeline-progress-pct",
+    );
+    const directDownloadAnchor = document.getElementById(
+      "direct-download-anchor",
+    ) as HTMLButtonElement;
+    const directDownloadLabel = document.getElementById(
+      "direct-download-label",
+    );
     const resDocTitle = document.getElementById("res-doc-title");
-    const resPageBadge = document.getElementById("res-page-badge");
-    const resFileSize = document.getElementById("res-file-size");
-    const resFormatBadge = document.getElementById("res-format-badge");
     const resJobId = document.getElementById("res-job-id");
+
+    let activeDocId = "";
+    let activeDocTitle = "";
+
+    // Direct PDF Download Handler (No external redirect)
+    if (directDownloadAnchor) {
+      directDownloadAnchor.addEventListener("click", async () => {
+        if (!activeDocId) return;
+
+        const originalText = directDownloadLabel
+          ? directDownloadLabel.innerText
+          : "Download PDF Now";
+        if (directDownloadLabel)
+          directDownloadLabel.innerText = "Downloading PDF...";
+        directDownloadAnchor.setAttribute("disabled", "true");
+
+        try {
+          // Attempt download via Cloudflare Pages Function (/api/download),
+          // with fallback to local dev API server (:4322) when on localhost
+          let targetUrl = `/api/download?id=${activeDocId}&title=${encodeURIComponent(activeDocTitle)}`;
+          let res = await fetch(targetUrl).catch(() => null);
+
+          if (!res || !res.ok) {
+            if (
+              window.location.hostname === "localhost" ||
+              window.location.hostname === "127.0.0.1"
+            ) {
+              res = await fetch(
+                `http://localhost:4322/api/download?id=${activeDocId}&title=${encodeURIComponent(activeDocTitle)}`,
+              );
+            }
+          }
+
+          if (!res || !res.ok) {
+            throw new Error("Download server returned error");
+          }
+
+          const blob = await res.blob();
+          const blobUrl = window.URL.createObjectURL(blob);
+          const dlLink = document.createElement("a");
+          dlLink.href = blobUrl;
+          dlLink.download = `${activeDocTitle || "document"}.pdf`;
+          document.body.appendChild(dlLink);
+          dlLink.click();
+          dlLink.remove();
+
+          if (directDownloadLabel)
+            directDownloadLabel.innerText = "Downloaded!";
+          setTimeout(() => {
+            if (directDownloadLabel)
+              directDownloadLabel.innerText = "Download Again";
+            directDownloadAnchor.removeAttribute("disabled");
+            window.URL.revokeObjectURL(blobUrl);
+          }, 2500);
+        } catch (e) {
+          if (directDownloadLabel) directDownloadLabel.innerText = originalText;
+          directDownloadAnchor.removeAttribute("disabled");
+          alert(
+            "Direct PDF download encountered an issue. The document can also be viewed in full below!",
+          );
+        }
+      });
+    }
 
     // Input change and clear handling
     if (urlInput && clearBtn) {
@@ -285,7 +591,23 @@ const localized = locale === 'en' ? null : copy[locale];
       });
     }
 
-    // Clipboard Paste support
+    // Example document loader using the user's test document
+    if (exampleBtn && urlInput) {
+      exampleBtn.addEventListener("click", () => {
+        urlInput.value =
+          "https://www.scribd.com/document/984202350/ANSWER-ENGINE-OPTIMIZATION";
+        if (clearBtn) clearBtn.classList.remove("hidden");
+        urlInput.focus();
+      });
+    }
+
+    // Scroll to in-page reader smooth scroll
+    if (scrollToReaderBtn && inpageReaderContainer) {
+      scrollToReaderBtn.addEventListener("click", () => {
+        inpageReaderContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
     if (pasteBtn && urlInput) {
       pasteBtn.addEventListener("click", async () => {
         try {
@@ -306,21 +628,53 @@ const localized = locale === 'en' ? null : copy[locale];
       });
     }
 
-    function runConversion(url: string, title?: string, pages = "24", size = "3.8 MB") {
+    function parseScribdUrl(raw: string) {
+      const trimmed = raw.trim();
+      const idMatch =
+        trimmed.match(/(?:document|doc|presentation|embeds)\/(\d+)/i) ||
+        trimmed.match(/\b(\d{7,12})\b/);
+      const docId = idMatch ? idMatch[1] : null;
+
+      let docTitle = "Scribd Document";
+      const titleMatch = trimmed.match(
+        /(?:document|doc|presentation)\/\d+\/([a-zA-Z0-9_%-]+)/i,
+      );
+      if (titleMatch && titleMatch[1]) {
+        try {
+          docTitle = decodeURIComponent(titleMatch[1]).replace(/[-_]+/g, " ");
+        } catch {
+          docTitle = titleMatch[1].replace(/[-_]+/g, " ");
+        }
+      }
+      return { docId, docTitle };
+    }
+
+    function runConversion(url: string) {
       if (!processingState || !downloadResultCard) return;
 
+      const { docId, docTitle } = parseScribdUrl(url);
+      if (!docId) {
+        alert(
+          "Please enter a valid Scribd document link or ID (e.g. https://www.scribd.com/document/984202350/ANSWER-ENGINE-OPTIMIZATION)",
+        );
+        return;
+      }
+
       downloadResultCard.classList.add("hidden");
+      if (inpageReaderContainer) inpageReaderContainer.classList.add("hidden");
       processingState.classList.remove("hidden");
 
-      if (pipelineBar) pipelineBar.style.width = "20%";
-      if (pipelineProgressPct) pipelineProgressPct.innerText = "20%";
-      if (pipelineStatusText) pipelineStatusText.innerText = "Connecting to Scribd CDN...";
+      if (pipelineBar) pipelineBar.style.width = "25%";
+      if (pipelineProgressPct) pipelineProgressPct.innerText = "25%";
+      if (pipelineStatusText)
+        pipelineStatusText.innerText = "Connecting to Scribd stream...";
 
       setTimeout(() => {
-        if (pipelineBar) pipelineBar.style.width = "60%";
-        if (pipelineProgressPct) pipelineProgressPct.innerText = "60%";
-        if (pipelineStatusText) pipelineStatusText.innerText = `Extracting ${pages} pages in ${currentFormat.toUpperCase()} format...`;
-      }, 600);
+        if (pipelineBar) pipelineBar.style.width = "70%";
+        if (pipelineProgressPct) pipelineProgressPct.innerText = "70%";
+        if (pipelineStatusText)
+          pipelineStatusText.innerText = "Unlocking document pages & vector typography...";
+      }, 500);
 
       setTimeout(() => {
         if (pipelineBar) pipelineBar.style.width = "100%";
@@ -328,38 +682,27 @@ const localized = locale === 'en' ? null : copy[locale];
         processingState.classList.add("hidden");
         downloadResultCard.classList.remove("hidden");
 
-        const docName = title || "Scribd Document (" + (url.split("/").pop() || "Document") + ")";
-        if (resDocTitle) resDocTitle.innerText = docName;
-        if (resPageBadge) resPageBadge.innerText = pages;
-        if (resFileSize) resFileSize.innerText = size;
-        if (resJobId) resJobId.innerText = "sv-" + Math.random().toString(36).substring(2, 7);
+        const embedUrl = `https://www.scribd.com/embeds/${docId}/content?start_page=1&view_mode=scroll`;
 
-        const formatLabels: Record<string, string> = {
-          pdf: "Vector PDF",
-          ppt: "PowerPoint Presentation (.pptx)",
-          docx: "Word Document (.docx)",
-          txt: "Plain Text (.txt)"
-        };
-        const formatExts: Record<string, string> = {
-          pdf: "pdf",
-          ppt: "pptx",
-          docx: "docx",
-          txt: "txt"
-        };
+        activeDocId = docId;
+        activeDocTitle = docTitle;
 
-        const ext = formatExts[currentFormat] || "pdf";
-        const formatLabel = formatLabels[currentFormat] || "Vector PDF";
+        if (resDocTitle) resDocTitle.innerText = docTitle;
+        if (resJobId) resJobId.innerText = docId;
+        if (readerTitleBadge) readerTitleBadge.innerText = docTitle;
 
-        if (resFormatBadge) resFormatBadge.innerText = formatLabel;
-        if (directDownloadLabel) directDownloadLabel.innerText = `Download ${currentFormat.toUpperCase()} Now`;
-
-        const blob = new Blob([`SaveScribd Export\nDocument: ${docName}\nFormat: ${formatLabel}\nDownloaded via savescribd.com`], { type: "text/plain" });
-        const downloadUrl = URL.createObjectURL(blob);
-        if (directDownloadAnchor) {
-          directDownloadAnchor.href = downloadUrl;
-          directDownloadAnchor.download = `${docName.replace(/[^a-zA-Z0-9]/g, "_")}.${ext}`;
+        if (readerExternalLink) {
+          readerExternalLink.href = embedUrl;
         }
-      }, 1200);
+
+        if (scribdLiveFrame) {
+          scribdLiveFrame.src = embedUrl;
+        }
+
+        if (inpageReaderContainer) {
+          inpageReaderContainer.classList.remove("hidden");
+        }
+      }, 1000);
     }
 
     if (convertForm) {
