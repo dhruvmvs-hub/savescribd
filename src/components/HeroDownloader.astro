@@ -369,79 +369,10 @@ const localized = locale === "en" ? null : copy[locale];
       </div>
     </div>
 
-    <!-- RESULT DOWNLOAD & UNLOCKED VIEWER CARD (Revealed when ready) -->
-    <div
-      id="download-result-card"
-      class="hidden mt-6 max-w-3xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] p-5 sm:p-7 text-left shadow-md transition-all"
-    >
-      <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#262626] pb-3 mb-4">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="text-xs font-mono font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
-            Document Unlocked & Ready
-          </span>
-        </div>
-        <span class="text-xs font-mono text-[#888888] dark:text-[#757575]">
-          Doc ID: <span id="res-job-id" class="text-[#171717] dark:text-[#ededed]">984202350</span>
-        </span>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between mb-5">
-        <div class="space-y-1.5 min-w-0">
-          <h3
-            id="res-doc-title"
-            class="text-base sm:text-lg font-semibold text-[#171717] dark:text-[#ededed] capitalize truncate"
-          >
-            ANSWER ENGINE OPTIMIZATION
-          </h3>
-          <p class="text-xs font-mono text-[#888888] dark:text-[#757575]">
-            Format: <span id="res-format-badge" class="font-semibold text-emerald-600 dark:text-emerald-400">Original Vector PDF</span> • Status: <span class="font-semibold text-[#171717] dark:text-[#ededed]">Full Document Unlocked</span>
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
-          <!-- Primary Direct Download PDF Button (No Redirection to other sites) -->
-          <button
-            type="button"
-            id="direct-download-anchor"
-            class="w-full sm:w-auto px-6 h-11 rounded-xl bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#0a0a0a] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-[0.98] select-none"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            <span id="direct-download-label">Download PDF Now</span>
-          </button>
-
-          <!-- Scroll to In-Page Reader Button -->
-          <button
-            type="button"
-            id="scroll-to-reader-btn"
-            class="w-full sm:w-auto px-4 h-11 rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#1a1a1a] hover:bg-[#f0f0f0] dark:hover:bg-[#262626] text-xs font-medium text-[#171717] dark:text-[#ededed] flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none active:scale-[0.98]"
-          >
-            <svg class="w-3.5 h-3.5 text-[#888888] dark:text-[#757575]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-            <span>Read Online Below</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Direct Download Status Pill -->
-      <div class="rounded-xl border border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 p-3.5 flex items-start gap-3 text-xs text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
-        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <div>
-          <strong class="text-[#171717] dark:text-[#ededed]">Direct Download Ready:</strong>
-          Click <strong class="text-[#171717] dark:text-[#ededed]">"Download PDF Now"</strong> to save the complete identical multi-page document directly onto your device without leaving the site. You can also preview all pages in the live reader below.
-        </div>
-      </div>
-    </div>
-
     <!-- IN-PAGE INTERACTIVE LIVE UNLOCKED READER (Revealed on submit) -->
     <div
       id="inpage-reader-container"
-      class="hidden mt-8 max-w-4xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] overflow-hidden shadow-lg transition-all text-left"
+      class="hidden mt-8 max-w-4xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] overflow-hidden shadow-lg transition-all text-left scroll-mt-24"
     >
       <div class="px-4 py-3 bg-[#fafafa] dark:bg-[#1a1a1a] border-b border-[#ebebeb] dark:border-[#262626] flex items-center justify-between text-xs font-mono">
         <div class="flex items-center gap-2 truncate pr-2">
@@ -465,18 +396,159 @@ const localized = locale === "en" ? null : copy[locale];
         </a>
       </div>
 
-      <div class="relative w-full bg-[#f5f5f5] dark:bg-[#0a0a0a] min-h-[580px] sm:min-h-[720px]">
+      <div class="relative w-full h-[580px] sm:h-[720px] overflow-hidden bg-[#f5f5f5] dark:bg-[#0a0a0a]">
         <iframe
           id="scribd-live-frame"
           src=""
-          class="w-full h-[580px] sm:h-[720px] border-0"
+          class="w-full h-[636px] sm:h-[776px] border-0"
           title="Scribd Unlocked Document Viewer"
-          allowfullscreen="true"
+          sandbox="allow-scripts allow-same-origin allow-forms"
+          referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
+      </div>
+    </div>
+
+    <!-- RESULT DOWNLOAD & UNLOCKED VIEWER CARD (Revealed when ready) -->
+    <div
+      id="download-result-card"
+      class="hidden mt-6 max-w-3xl mx-auto rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#111111] p-5 sm:p-7 text-left shadow-md transition-all"
+    >
+      <div class="flex items-center justify-between border-b border-[#ebebeb] dark:border-[#262626] pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-mono font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+            Document Unlocked & Ready
+          </span>
+        </div>
+        <span class="text-xs font-mono text-[#888888] dark:text-[#757575]">
+          Doc ID: <span id="res-job-id" class="text-[#171717] dark:text-[#ededed]">984202350</span>
+        </span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+        <div class="space-y-1.5 min-w-0">
+          <h3
+            id="res-doc-title"
+            class="text-base sm:text-lg font-semibold text-[#171717] dark:text-[#ededed] capitalize truncate"
+          >
+            ANSWER ENGINE OPTIMIZATION
+          </h3>
+          <p class="text-xs font-mono text-[#888888] dark:text-[#757575]">
+            Format: <span id="res-format-badge" class="font-semibold text-emerald-600 dark:text-emerald-400">Original Vector PDF</span> • Status: <span class="font-semibold text-[#171717] dark:text-[#ededed]">Full Document Unlocked</span>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-[10px] font-mono uppercase tracking-wide text-[#888888] dark:text-[#757575]">
+              Quality
+            </span>
+            <div
+              id="quality-toggle"
+              role="group"
+              aria-label="Download quality"
+              class="inline-flex items-center rounded-full border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#1a1a1a] p-0.5"
+            >
+              <button
+                type="button"
+                data-quality="high"
+                aria-pressed="true"
+                class="quality-option is-active"
+                title="Scribd originals. Best text clarity, larger file."
+              >
+                High
+              </button>
+              <button
+                type="button"
+                data-quality="standard"
+                aria-pressed="false"
+                class="quality-option"
+                title="Scribd CDN images. Smaller and faster to download."
+              >
+                Standard
+              </button>
+            </div>
+            <span
+              id="quality-hint"
+              class="text-[10px] font-mono text-[#888888] dark:text-[#757575]"
+            >
+              Original · larger
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
+          <!-- Primary Direct Download PDF Button (No Redirection to other sites) -->
+          <button
+            type="button"
+            id="direct-download-anchor"
+            class="w-full sm:w-auto px-6 h-11 rounded-xl bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:hover:bg-white text-white dark:text-[#0a0a0a] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-[0.98] select-none"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span id="direct-download-label">Download PDF Now</span>
+          </button>
+
+          <!-- Scroll to In-Page Reader Button -->
+          <button
+            type="button"
+            id="scroll-to-reader-btn"
+            class="w-full sm:w-auto px-4 h-11 rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#1a1a1a] hover:bg-[#f0f0f0] dark:hover:bg-[#262626] text-xs font-medium text-[#171717] dark:text-[#ededed] flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none active:scale-[0.98]"
+          >
+            <svg class="w-3.5 h-3.5 text-[#888888] dark:text-[#757575]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+            <span>View Preview</span>
+          </button>
+
+          <!-- Start Over / Convert Another File (shown after a successful download) -->
+          <button
+            type="button"
+            id="new-document-btn"
+            class="hidden w-full sm:w-auto px-4 h-11 rounded-xl border border-dashed border-[#d4d4d4] dark:border-[#333333] bg-transparent hover:bg-[#fafafa] dark:hover:bg-[#1a1a1a] text-xs font-medium text-[#171717] dark:text-[#ededed] items-center justify-center gap-1.5 transition-colors cursor-pointer select-none active:scale-[0.98]"
+          >
+            <svg class="w-3.5 h-3.5 text-[#888888] dark:text-[#757575]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Convert Another File</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .quality-option {
+    border-radius: 9999px;
+    padding: 0.3rem 0.7rem;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #757575;
+    background: transparent;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+    cursor: pointer;
+  }
+  .quality-option:hover {
+    color: #171717;
+  }
+  .quality-option.is-active {
+    background: #171717;
+    color: #ffffff;
+  }
+  :global(.dark) .quality-option {
+    color: #a1a1a1;
+  }
+  :global(.dark) .quality-option:hover {
+    color: #ededed;
+  }
+  :global(.dark) .quality-option.is-active {
+    background: #ededed;
+    color: #0a0a0a;
+  }
+</style>
 
 <!-- Client script for Paste, Format Selection and Download logic -->
 <script>
@@ -510,9 +582,95 @@ const localized = locale === "en" ? null : copy[locale];
     );
     const resDocTitle = document.getElementById("res-doc-title");
     const resJobId = document.getElementById("res-job-id");
+    const newDocumentBtn = document.getElementById("new-document-btn");
+    const qualityToggle = document.getElementById("quality-toggle");
+    const qualityHint = document.getElementById("quality-hint");
 
     let activeDocId = "";
     let activeDocTitle = "";
+    let currentQuality: "high" | "standard" = "high";
+
+    const QUALITY_HINTS: Record<string, string> = {
+      high: "Original · larger",
+      standard: "Smaller · faster",
+    };
+
+    function applyQuality(quality: string, persist = true) {
+      currentQuality = quality === "standard" ? "standard" : "high";
+
+      if (qualityToggle) {
+        qualityToggle
+          .querySelectorAll<HTMLButtonElement>("[data-quality]")
+          .forEach((btn) => {
+            const active = btn.dataset.quality === currentQuality;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+      }
+
+      if (qualityHint) {
+        qualityHint.innerText = QUALITY_HINTS[currentQuality];
+      }
+
+      if (persist) {
+        try {
+          localStorage.setItem("savescribd:quality", currentQuality);
+        } catch {}
+      }
+    }
+
+    if (qualityToggle) {
+      qualityToggle.addEventListener("click", (event) => {
+        const btn = (event.target as HTMLElement).closest(
+          "[data-quality]",
+        ) as HTMLButtonElement | null;
+        if (btn?.dataset.quality) {
+          applyQuality(btn.dataset.quality);
+        }
+      });
+    }
+
+    try {
+      const savedQuality = localStorage.getItem("savescribd:quality");
+      if (savedQuality) applyQuality(savedQuality, false);
+    } catch {}
+
+    function showNewDocumentButton() {
+      if (!newDocumentBtn) return;
+      newDocumentBtn.classList.remove("hidden");
+      newDocumentBtn.classList.add("flex");
+    }
+
+    function resetToNewDocument() {
+      activeDocId = "";
+      activeDocTitle = "";
+
+      if (downloadResultCard) downloadResultCard.classList.add("hidden");
+      if (inpageReaderContainer) inpageReaderContainer.classList.add("hidden");
+      if (scribdLiveFrame) {
+        scribdLiveFrame.onload = null;
+        scribdLiveFrame.src = "about:blank";
+      }
+
+      if (directDownloadLabel) directDownloadLabel.innerText = "Download PDF Now";
+      if (directDownloadAnchor) directDownloadAnchor.removeAttribute("disabled");
+      if (newDocumentBtn) {
+        newDocumentBtn.classList.add("hidden");
+        newDocumentBtn.classList.remove("flex");
+      }
+
+      if (urlInput) {
+        urlInput.value = "";
+        if (clearBtn) clearBtn.classList.add("hidden");
+      }
+
+      if (pipelineBar) pipelineBar.style.width = "25%";
+      if (pipelineProgressPct) pipelineProgressPct.innerText = "25%";
+      if (pipelineStatusText) pipelineStatusText.innerText = "Resolving document stream...";
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setTimeout(() => urlInput && urlInput.focus(), 350);
+    }
 
     // Direct PDF Download Handler (No external redirect)
     if (directDownloadAnchor) {
@@ -522,32 +680,65 @@ const localized = locale === "en" ? null : copy[locale];
         const originalText = directDownloadLabel
           ? directDownloadLabel.innerText
           : "Download PDF Now";
+        const startedAt = Date.now();
         if (directDownloadLabel)
-          directDownloadLabel.innerText = "Downloading PDF...";
+          directDownloadLabel.innerText = "Downloading PDF... 0s";
         directDownloadAnchor.setAttribute("disabled", "true");
 
-        try {
-          // Attempt download via Cloudflare Pages Function (/api/download),
-          // with fallback to local dev API server (:4322) when on localhost
-          let targetUrl = `/api/download?id=${activeDocId}&title=${encodeURIComponent(activeDocTitle)}`;
-          let res = await fetch(targetUrl).catch(() => null);
+        // Long documents (100+ pages) take a while on first run; keep the
+        // button visibly alive instead of looking frozen.
+        const ticker = window.setInterval(() => {
+          const secs = Math.round((Date.now() - startedAt) / 1000);
+          if (directDownloadLabel)
+            directDownloadLabel.innerText = `Downloading PDF... ${secs}s`;
+        }, 1000);
 
-          if (!res || !res.ok) {
-            if (
-              window.location.hostname === "localhost" ||
-              window.location.hostname === "127.0.0.1"
-            ) {
-              res = await fetch(
-                `http://localhost:4322/api/download?id=${activeDocId}&title=${encodeURIComponent(activeDocTitle)}`,
-              );
+        try {
+          const query = `id=${activeDocId}&title=${encodeURIComponent(activeDocTitle)}&quality=${currentQuality}`;
+
+          async function fetchPdf(url: string) {
+            const res = await fetch(url).catch(() => null);
+            if (!res) return { res: null, error: "" };
+            if (res.ok) return { res, error: "" };
+
+            let error = "";
+            try {
+              const data = await res.json();
+              error = data?.error || "";
+            } catch {
+              error = "";
             }
+            return { res, error };
+          }
+
+          // Cloudflare Pages Function first, local dev API server as fallback.
+          let { res, error } = await fetchPdf(`/api/download?${query}`);
+
+          if (
+            (!res || !res.ok) &&
+            (window.location.hostname === "localhost" ||
+              window.location.hostname === "127.0.0.1")
+          ) {
+            ({ res, error } = await fetchPdf(
+              `http://localhost:4322/api/download?${query}`,
+            ));
           }
 
           if (!res || !res.ok) {
-            throw new Error("Download server returned error");
+            throw new Error(error || "Download server returned an error");
           }
 
           const blob = await res.blob();
+          const head = new Uint8Array(await blob.slice(0, 5).arrayBuffer());
+          const isPdf =
+            head[0] === 0x25 &&
+            head[1] === 0x50 &&
+            head[2] === 0x44 &&
+            head[3] === 0x46; // %PDF
+          if (!isPdf) {
+            throw new Error("The server returned a file that is not a PDF.");
+          }
+
           const blobUrl = window.URL.createObjectURL(blob);
           const dlLink = document.createElement("a");
           dlLink.href = blobUrl;
@@ -558,6 +749,7 @@ const localized = locale === "en" ? null : copy[locale];
 
           if (directDownloadLabel)
             directDownloadLabel.innerText = "Downloaded!";
+          showNewDocumentButton();
           setTimeout(() => {
             if (directDownloadLabel)
               directDownloadLabel.innerText = "Download Again";
@@ -567,9 +759,13 @@ const localized = locale === "en" ? null : copy[locale];
         } catch (e) {
           if (directDownloadLabel) directDownloadLabel.innerText = originalText;
           directDownloadAnchor.removeAttribute("disabled");
-          alert(
-            "Direct PDF download encountered an issue. The document can also be viewed in full below!",
-          );
+          const message =
+            e instanceof Error && e.message
+              ? e.message
+              : "The download could not be completed.";
+          alert(`PDF download failed: ${message}\n\nYou can still read the document in the preview above.`);
+        } finally {
+          window.clearInterval(ticker);
         }
       });
     }
@@ -606,6 +802,11 @@ const localized = locale === "en" ? null : copy[locale];
       scrollToReaderBtn.addEventListener("click", () => {
         inpageReaderContainer.scrollIntoView({ behavior: "smooth", block: "start" });
       });
+    }
+
+    // Save another document / start over
+    if (newDocumentBtn) {
+      newDocumentBtn.addEventListener("click", resetToNewDocument);
     }
 
     if (pasteBtn && urlInput) {
@@ -661,6 +862,10 @@ const localized = locale === "en" ? null : copy[locale];
       }
 
       downloadResultCard.classList.add("hidden");
+      if (newDocumentBtn) {
+        newDocumentBtn.classList.add("hidden");
+        newDocumentBtn.classList.remove("flex");
+      }
       if (inpageReaderContainer) inpageReaderContainer.classList.add("hidden");
       processingState.classList.remove("hidden");
 
@@ -695,12 +900,33 @@ const localized = locale === "en" ? null : copy[locale];
           readerExternalLink.href = embedUrl;
         }
 
-        if (scribdLiveFrame) {
-          scribdLiveFrame.src = embedUrl;
-        }
-
         if (inpageReaderContainer) {
           inpageReaderContainer.classList.remove("hidden");
+        }
+
+        if (scribdLiveFrame) {
+          const frame = scribdLiveFrame;
+          const revealReader = () => {
+            if (!inpageReaderContainer) return;
+            inpageReaderContainer.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          };
+
+          // Auto-scroll once the live preview has actually finished loading.
+          frame.onload = () => {
+            frame.onload = null;
+            revealReader();
+          };
+
+          if (frame.getAttribute("src") === embedUrl) {
+            // Same document as last time: no reload event, reveal immediately.
+            frame.onload = null;
+            revealReader();
+          } else {
+            frame.src = embedUrl;
+          }
         }
       }, 1000);
     }
