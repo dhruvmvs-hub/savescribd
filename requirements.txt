@@ -1,0 +1,8 @@
+requests>=2.31
+img2pdf>=0.5
+Pillow>=10
+pypdf>=4
+curl_cffi>=0.7
+# Needed for the headed-browser clearance minter on challenged hosts.
+# After installing, run: python -m playwright install chromium
+playwright>=1.50

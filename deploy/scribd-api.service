@@ -1,0 +1,33 @@
+[Unit]
+Description=SaveScribd download API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scribd
+Group=scribd
+WorkingDirectory=/srv/scribd
+EnvironmentFile=-/etc/scribd-api.env
+Environment=PLAYWRIGHT_BROWSERS_PATH=/srv/scribd/.playwright
+Environment=HOME=/srv/scribd
+Environment=XDG_CACHE_HOME=/srv/scribd/.cache
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/scribd/.venv/bin/python api_server.py
+Restart=always
+RestartSec=3
+
+# A mint launches a headed Chromium. It needs a writable home for its profile
+# and crash database, and it dies with SIGTRAP under ProtectSystem=strict or
+# NoNewPrivileges, so keep the sandbox at `full` here.
+MemoryMax=6G
+TasksMax=infinity
+LimitNOFILE=65536
+
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/srv/scribd/downloads /srv/scribd/scribd_pages /srv/scribd/.cache
+
+[Install]
+WantedBy=multi-user.target

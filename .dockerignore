@@ -1,0 +1,13 @@
+node_modules
+dist
+.astro
+.git
+.github
+.agents
+downloads
+scribd_pages
+__pycache__
+*.pyc
+.venv
+.env
+skills-lock.json
